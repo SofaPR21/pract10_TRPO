@@ -32,6 +32,7 @@ namespace практическая__7
         {
             InitializeComponent();
             DoctorInfo = doctor;
+            DataContext = this;
             LoadPatient();
         }
 
@@ -48,12 +49,12 @@ namespace практическая__7
                     Patients.Add(patient);
                 }
             }
-            DataContext = this;
         }
 
         private void Create_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new CreatePatient());
+            LoadPatient();
         }
 
         private void Reseption_Click(object sender, RoutedEventArgs e)
@@ -77,6 +78,24 @@ namespace практическая__7
             else
             {
                 MessageBox.Show("Выберите пациента для редактирования!");
+            }
+        }
+
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedPatient != null)
+            {
+                bool notification = MessageBox.Show("Вы действительно хотите удалить запись?", "Внимание!", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+                if (notification)
+                {
+                    string filePath = $"P_{SelectedPatient.ID}.json";
+                    File.Delete(filePath);
+                    Patients.Remove(SelectedPatient);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Выберите пациента для Удаления!");
             }
         }
     }

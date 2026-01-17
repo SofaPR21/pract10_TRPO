@@ -5,8 +5,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:практическая__7"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="600">
+        Background="{DynamicResource Background}"
+        Title="MainWindow" Height="500" Width="800">
     <Grid>
         <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+        <Menu Background="{DynamicResource Background}" VerticalAlignment="Top" HorizontalAlignment="Right">
+            <MenuItem Header="Настройки" Foreground="{DynamicResource TextBlockColor}">
+                <MenuItem Header="Сменить тему" Foreground="Black" Click="Theme_Click"/>
+            </MenuItem>
+        </Menu>
     </Grid>
 </Window>

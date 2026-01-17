@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
+using практическая__7.Class;
 
 namespace практическая__7
 {
@@ -25,6 +26,11 @@ namespace практическая__7
         {
             InitializeComponent();
             MainFrame.Navigate(new Login());
+        }
+
+        private async void Theme_Click(object sender, RoutedEventArgs e)
+        {
+            ThemeHelper.Toggle();
         }
     }
 }

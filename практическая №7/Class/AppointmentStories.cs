@@ -10,12 +10,13 @@ namespace практическая__7.Class
 {
     public class AppointmentStories : INotifyPropertyChanged
     {
-        private string _LastAppointment = "";
+        private DateTime _LastAppointment;
         private int _LastDoctor;
         private string _Diagnosis = "";
         private string _Recomendations = "";
+        private string _Date = "";
 
-        public string LastAppointment
+        public DateTime LastAppointment
         {
             get => _LastAppointment;
             set
@@ -62,6 +63,19 @@ namespace практическая__7.Class
                 if (_Recomendations != value)
                 {
                     _Recomendations = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public string Date
+        {
+            get => _Date;
+            set
+            {
+                if (_Date != value)
+                {
+                    _Date = value;
                     OnPropertyChanged();
                 }
             }

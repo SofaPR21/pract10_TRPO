@@ -4,19 +4,22 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:практическая__7"
+      xmlns:validators="clr-namespace:практическая__7.Validation"
+      xmlns:converters="clr-namespace:практическая__7.Converters"
       mc:Ignorable="d" 
-      Background="White"
+      Background="{DynamicResource Background}"
       d:DesignHeight="450" d:DesignWidth="600"
       Title="Login">
 
     <Page.Resources>
         <local:Doctor x:Key="DoctorLogin"/>
+        <!--<converters:DoctorIdConverter x:Key="DoctorConvertor"/>-->
     </Page.Resources>
 
     <Page.DataContext>
         <Binding Source="{StaticResource DoctorLogin}"/>
     </Page.DataContext>
-    
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
@@ -25,23 +28,64 @@
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="25"/>
-            <RowDefinition Height="90"/>
-            <RowDefinition Height="25"/>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="35"/>
             <RowDefinition Height="160"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
         
         <!--Вход пользователя-->
-        <StackPanel HorizontalAlignment="Left" Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="2">
-            <TextBlock Text="Вход пользователя" FontSize="19" Margin="5 0 0 0"/>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" Grid.Row="2">
+            <Label Content="Вход пользователя" Style="{StaticResource HeadingLabel}"/>
         </StackPanel>
-        <StackPanel Grid.Column="1" Grid.Row="3">
-            <Label Content="Идентификатор:"/>
-            <TextBox Margin="4.5" Text="{Binding ID, Mode=OneWayToSource}"/>
-            <Label Content="Пароль:"/>
-            <TextBox Margin="4.5" Text="{Binding Password, Mode=OneWayToSource}"/>
-            <Button Width="60" Height="20" Content="Войти" HorizontalAlignment="Right" Margin="0 5 5 0" Click="Login_Click" />
-            <Button Width="130" Height="20" Content="Зарегистрироваться" HorizontalAlignment="Right" Margin="0 5 5 0" Click="Redistr_Click" />
+        <StackPanel Grid.Column="1" Grid.Row="3" Grid.RowSpan="2">
+            <Label Content="Идентификатор:" Style="{StaticResource TextLabel}"/>
+
+            <TextBox Name="IdTextBox" Style="{StaticResource AnotherSpecialTextBox}">
+                <TextBox.Text>
+                    <Binding Path="ID" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                        <Binding.ValidationRules>
+                            <validators:NumericValidation/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl Foreground="Red"
+                          FontSize="12" 
+                          ItemsSource="{Binding ElementName=IdTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Label Content="Пароль:" Style="{StaticResource TextLabel}"/>
+
+            <TextBox Name="PasswordTextBox" Style="{StaticResource AnotherSpecialTextBox}">
+                <TextBox.Text>
+                    <Binding Path="Password" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                        <Binding.ValidationRules>
+                            <validators:NumericValidation/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl Foreground="Red"
+              FontSize="12" ItemsSource="{Binding ElementName=PasswordTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Button HorizontalAlignment="Center" Click="Login_Click" Style="{StaticResource AnotherSpecialButton}">
+                Войти
+            </Button>
+            <Button HorizontalAlignment="Center" Click="Redistr_Click" Style="{StaticResource AddPatientButton}">
+                Зарегистрироваться
+            </Button>
         </StackPanel>
     </Grid>
 </Page>

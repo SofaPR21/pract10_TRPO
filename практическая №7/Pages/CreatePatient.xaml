@@ -4,45 +4,164 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:практическая__7"
+      xmlns:validators="clr-namespace:практическая__7.Validation"
       mc:Ignorable="d" 
-      Background="White"
-      d:DesignHeight="450" d:DesignWidth="600"
+      Background="{DynamicResource Background}"
+      d:DesignHeight="500" d:DesignWidth="800"
       Title="CreatePatient">
-
 
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
-            <ColumnDefinition Width="140"/>
-            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="400"/>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="120"/>
-            <RowDefinition Height="25"/>
-            <RowDefinition Height="200"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="35"/>
+            <RowDefinition Height="320"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
 
         <!--Регистрация пациента-->
-        <StackPanel HorizontalAlignment="Left" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="2">
-            <TextBlock Text="Регистрация Пациента" FontSize="19" Margin="5 0 0 0"/>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" Grid.Row="1">
+            <Label Content="Регистрация Пациента" Style="{StaticResource HeadingLabel}"/>
         </StackPanel>
-        <StackPanel Grid.Column="1" Grid.Row="2">
-            <Label Content="Имя:"/>
-            <Label Content="Фамилия:"/>
-            <Label Content="Отчество:"/>
-            <Label Content="Номер телефона:"/>
-            <Label Content="Дата рождения:"/>
-        </StackPanel>
-        <StackPanel Grid.Column="2" Grid.Row="2">
-            <TextBox Margin="4.5" Text="{Binding Name, Mode=OneWayToSource}"/>
-            <TextBox Margin="4.5" Text="{Binding LastName, Mode=OneWayToSource}"/>
-            <TextBox Margin="4.5" Text="{Binding MiddleName, Mode=OneWayToSource}"/>
-            <TextBox Margin="4" Text="{Binding Number, Mode=OneWayToSource}"/>
-            <TextBox Margin="4" Text="{Binding Birthday, Mode=OneWayToSource}"/>
-            <Button Width="120" Height="20" Content="Зарегистрировать" HorizontalAlignment="Right" Margin="0 5 5 0" Click="Registration_Click"/>
-            <Button Width="80" Height="20" Content="Назад" HorizontalAlignment="Right" Margin="0 5 5 0" Click="GoBack_Click" />
+
+        <!--Имя-->
+        <StackPanel Grid.Column="1" Grid.Row="2" Grid.RowSpan="2">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <Label Content="Имя:" Style="{StaticResource TextLabel}" Width="140" VerticalAlignment="Top"/>
+                <StackPanel Width="230">
+                    <TextBox Name="Name" Style="{StaticResource AnotherSpecialTextBox}">
+                        <TextBox.Text>
+                            <Binding Path="Name" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                                <Binding.ValidationRules>
+                                    <validators:StringValidation/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <ItemsControl Foreground="Red"
+                                  FontSize="12"
+                                  ItemsSource="{Binding ElementName=Name, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+
+            <!--Фамилия-->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <Label Content="Фамилия:" Style="{StaticResource TextLabel}" Width="140" VerticalAlignment="Top"/>
+                <StackPanel Width="230">
+                    <TextBox Name="LastName" Style="{StaticResource AnotherSpecialTextBox}">
+                        <TextBox.Text>
+                            <Binding Path="LastName" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                                <Binding.ValidationRules>
+                                    <validators:StringValidation/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <ItemsControl Foreground="Red"
+                          FontSize="12"
+                          ItemsSource="{Binding ElementName=LastName, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+
+            <!--Отчество-->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <Label Content="Отчество:" Style="{StaticResource TextLabel}" Width="140" VerticalAlignment="Top"/>
+                <StackPanel Width="230">
+                    <TextBox Name="MiddleName" Style="{StaticResource AnotherSpecialTextBox}">
+                        <TextBox.Text>
+                            <Binding Path="MiddleName" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                                <Binding.ValidationRules>
+                                    <validators:StringValidation/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <ItemsControl Foreground="Red"
+                          FontSize="12"
+                          ItemsSource="{Binding ElementName=MiddleName, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+
+            <!--Номер телефона-->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <Label Content="Номер телефона:" Style="{StaticResource TextLabel}" Width="140" VerticalAlignment="Top"/>
+                <StackPanel Width="230">
+                    <TextBox Name="NumberTextBox" Style="{StaticResource AnotherSpecialTextBox}">
+                        <TextBox.Text>
+                            <Binding Path="Number" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                                <Binding.ValidationRules>
+                                    <validators:PhoneNumberValidation/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <ItemsControl Foreground="Red"
+                          FontSize="12"
+                          ItemsSource="{Binding ElementName=NumberTextBox, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+
+            <!--Дата рождения-->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <Label Content="Дата рождения:" Style="{StaticResource TextLabel}" Width="140" VerticalAlignment="Top"/>
+                <StackPanel Width="230">
+                    <DatePicker Name="Date">
+                        <DatePicker.Text>
+                            <Binding Path="Birthday" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                                <Binding.ValidationRules>
+                                    <validators:DateValidation/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </DatePicker.Text>
+                    </DatePicker>
+                    <ItemsControl Foreground="Red"
+                          FontSize="12"
+                          ItemsSource="{Binding ElementName=Date, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,15,0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <Button Click="Registration_Click" Style="{StaticResource RegistrationButton}" Margin="0,0,10,0">
+                    Зарегистрировать
+                </Button>
+                <Button Click="GoBack_Click" Style="{StaticResource AnotherSpecialButton}">
+                    Назад
+                </Button>
+            </StackPanel>
         </StackPanel>
     </Grid>
 </Page>

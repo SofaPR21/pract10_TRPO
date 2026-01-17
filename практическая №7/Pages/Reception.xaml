@@ -4,9 +4,11 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:практическая__7"
+      xmlns:validators="clr-namespace:практическая__7.Validation"
+      xmlns:converters="clr-namespace:практическая__7.Converters"
       mc:Ignorable="d" 
-      Background="White"
-      d:DesignHeight="450" d:DesignWidth="600"
+      Background="{DynamicResource Background}"
+      d:DesignHeight="500" d:DesignWidth="800"
       Title="Reception">
 
     <Grid>
@@ -16,42 +18,63 @@
             <ColumnDefinition Width="200"/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="40"/>
             <RowDefinition Height="150"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="3"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal">
-            <Button Margin="5" Width="80" Height="20" Content="Назад" HorizontalAlignment="Right" Click="GoBack_Click" />
-            <Button Margin="5" Width="140" Height="20" Click="Change_Click">Изменить информацию</Button>
+            <Button Click="GoBack_Click" Style="{StaticResource AnotherSpecialButton}">
+                Назад
+            </Button>
+            <Button Click="Change_Click" Style="{StaticResource AnotherSpecialButton}">
+                Изменить информацию
+            </Button>
         </StackPanel>
-        <ListView Grid.Row="1">
+
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Возраст: " Style="{StaticResource TextLabel}"/>
+                <TextBlock Name="AgeTextBox" Text="" Style="{StaticResource TextBlockText}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <!--<Label Content="Телефон: " Style="{StaticResource TextLabel}"/>-->
+                <TextBlock Text="{Binding patient.Number, StringFormat='Номер телефона {0:0 (000)-000-00-00}'}" Style="{StaticResource TextBlockText}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Последний приём: " Style="{StaticResource TextLabel}"/>
+                <TextBlock Name="LastPriem" Text="" Style="{StaticResource TextBlockText}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <ListView Grid.Row="2" Grid.RowSpan="3">
             <ListView.ItemTemplate>
                 <DataTemplate>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
 
-        <ListView Grid.Row="1" Grid.RowSpan="3" ItemsSource="{Binding patient.AppointmentStories}">
+        <ListView Grid.Row="2" Grid.RowSpan="3" ItemsSource="{Binding patient.AppointmentStories}" Background="{DynamicResource Background}">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderThickness="1" BorderBrush="Black">
+                    <Border BorderThickness="1" BorderBrush="{DynamicResource TextBlockColor}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Последняя дата приема: "/>
-                                <TextBlock Text="{Binding LastAppointment}"/>
+                                <TextBlock Text="Последняя дата приема: " Style="{StaticResource TextBlockList}"/>
+                                <TextBlock Text="{Binding LastAppointment}" Style="{StaticResource TextBlockList}"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Последний врач: "/>
-                                <TextBlock Text="{Binding LastDoctor}"/>
+                                <TextBlock Text="Последний врач: " Style="{StaticResource TextBlockList}"/>
+                                <TextBlock Text="{Binding LastDoctor}" Style="{StaticResource TextBlockList}"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Диагноз: "/>
-                                <TextBlock Text="{Binding Diagnosis}"/>
+                                <TextBlock Text="{Binding Diagnosis}" Style="{StaticResource TextBlockList}"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Рекомендации: "/>
-                                <TextBlock Text="{Binding Recomendations}"/>
+                                <TextBlock Text="{Binding Recomendations}" Style="{StaticResource TextBlockList}"/>
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -59,18 +82,115 @@
             </ListView.ItemTemplate>
         </ListView>
 
-       
-        <Label Content="Прием пациента: " FontSize="16" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3"/>
-        <StackPanel Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Grid.ColumnSpan="3">
-            <Label Content="Последняя встреча:"/>
-            <TextBox Margin="5" Text="{Binding LastAppointment, Mode=TwoWay}"/>
-            <Label Content="Последний врач:"/>
-            <TextBox Margin="4" Text="{Binding LastDoctor, Mode=TwoWay}"/>
-            <Label Content="Диагноз:"/>
-            <TextBox Margin="4" Text="{Binding newAppointmentStories.Diagnosis, Mode=TwoWay}"/>
-            <Label Content="Рекомендации:"/>
-            <TextBox Margin="5" Text="{Binding newAppointmentStories.Recomendations, Mode=TwoWay}"/>
-            <Button Width="80" Height="20" Content="Сохранить" HorizontalAlignment="Right" Margin="0 5 5 0" Click="Save_Click"/>
+        <StackPanel Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3" Orientation="Horizontal">
+            <Label Content="Прием пациента: " Style="{StaticResource TextLabel}"/>
+            <TextBlock Text="{Binding patient.Name}" Style="{StaticResource TextBlockText}"/>
+            <TextBlock Text="{Binding patient.LastName}" Style="{StaticResource TextBlockText}"/>
+            <TextBlock Text="{Binding patient.MiddleName}" Style="{StaticResource TextBlockText}"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Grid.Row="2" Grid.RowSpan="4" Grid.ColumnSpan="3">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <Label Content="Последняя встреча:" Style="{StaticResource TextLabel}" Width="140" VerticalAlignment="Top"/>
+                <StackPanel Width="330">
+                    <DatePicker Name="LastAppointment">
+                        <DatePicker.SelectedDate>
+                            <Binding Path="newAppointmentStories.LastAppointment" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                                <Binding.ValidationRules>
+                                    <validators:DateValidation/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </DatePicker.SelectedDate>
+                    </DatePicker>
+                    <ItemsControl Foreground="Red"
+                                  FontSize="12"
+                                  ItemsSource="{Binding ElementName=LastAppointment, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <Label Content="Последний врач:" Style="{StaticResource TextLabel}" Width="140" VerticalAlignment="Top"/>
+                <StackPanel Width="330">
+                    <TextBox Name="LastDoctor" Style="{StaticResource AnotherSpecialTextBox}">
+                        <TextBox.Text>
+                            <Binding Path="newAppointmentStories.LastDoctor" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                                <Binding.ValidationRules>
+                                    <validators:StringValidation/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <ItemsControl Foreground="Red"
+                                  FontSize="12"
+                                  ItemsSource="{Binding ElementName=LastDoctor, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <Label Content="Диагноз:" Style="{StaticResource TextLabel}" Width="140" VerticalAlignment="Top"/>
+                <StackPanel Width="330">
+                    <TextBox Name="Diagnosis" Style="{StaticResource AnotherSpecialTextBox}">
+                        <TextBox.Text>
+                            <Binding Path="newAppointmentStories.Diagnosis" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                                <Binding.ValidationRules>
+                                    <validators:StringValidation/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <ItemsControl Foreground="Red"
+                                  FontSize="12"
+                                  ItemsSource="{Binding ElementName=Diagnosis, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <Label Content="Рекомендации:" Style="{StaticResource TextLabel}" Width="140" VerticalAlignment="Top"/>
+                <StackPanel Width="330">
+                    <TextBox Name="Recomendations" Style="{StaticResource AnotherSpecialTextBox}">
+                        <TextBox.Text>
+                            <Binding Path="newAppointmentStories.Recomendations" UpdateSourceTrigger="PropertyChanged" Mode="OneWayToSource">
+                                <Binding.ValidationRules>
+                                    <validators:StringValidation/>
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <ItemsControl Foreground="Red"
+                                  FontSize="12"
+                                  ItemsSource="{Binding ElementName=Recomendations, Path=(Validation.Errors)}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,15,0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <Button Click="Save_Click" Style="{StaticResource AnotherSpecialButton}">
+                    Сохранить
+                </Button>
+            </StackPanel>
         </StackPanel>
     </Grid>
 </Page>

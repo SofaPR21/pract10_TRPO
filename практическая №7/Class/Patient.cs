@@ -16,9 +16,9 @@ namespace практическая__7
         private string _Name = "";
         private string _LastName = "";
         private string _MiddleName = "";
-        private string _Number = "";
-        private string _Birthday = "";
-        private string _LastAppointment = "";
+        private Int64 _Number;
+        private DateTime _Birthday;
+        //private string _LastAppointment = "";
         private int _LastDoctor;
         private string _Diagnosis = "";
         private string _Recomendations = "";
@@ -75,7 +75,7 @@ namespace практическая__7
             }
         }
 
-        public string Number
+        public Int64 Number
         {
             get => _Number;
             set
@@ -88,7 +88,7 @@ namespace практическая__7
             }
         }
 
-        public string Birthday
+        public DateTime Birthday
         {
             get => _Birthday;
             set
@@ -101,18 +101,18 @@ namespace практическая__7
             }
         }
 
-        public string LastAppointment
-        {
-            get => _LastAppointment;
-            set
-            {
-                if (_LastAppointment != value)
-                {
-                    _LastAppointment = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        //public string LastAppointment
+        //{
+        //    get => _LastAppointment;
+        //    set
+        //    {
+        //        if (_LastAppointment != value)
+        //        {
+        //            _LastAppointment = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
 
         public int LastDoctor
         {

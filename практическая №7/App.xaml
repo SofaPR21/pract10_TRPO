@@ -4,6 +4,14 @@
              xmlns:local="clr-namespace:практическая__7"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/Colors/DefaultColors.xaml"/>
+                <ResourceDictionary Source="/Styles/UI/Button.xaml"/>
+                <ResourceDictionary Source="/Styles/UI/Label.xaml"/>
+                <ResourceDictionary Source="/Styles/UI/TextBlock.xaml"/>
+                <ResourceDictionary Source="/Styles/UI/TextBox.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

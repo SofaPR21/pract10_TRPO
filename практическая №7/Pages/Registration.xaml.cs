@@ -28,9 +28,10 @@ namespace практическая__7
         public Registration()
         {
             InitializeComponent();
+            DataContext = doctor;
         }
 
-        private void Regestration_Click(object sender, RoutedEventArgs e)
+        private void Registration_Click(object sender, RoutedEventArgs e)
         {
             doctor = (Doctor)Resources["DoctorLogin"];
             Random rnd = new Random();
